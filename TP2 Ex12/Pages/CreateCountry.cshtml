@@ -1,0 +1,36 @@
+﻿@page
+@model TP2_Ex12.Pages.CreateCountryModel
+@{
+    ViewData["Title"] = "Cadastrar País";
+}
+
+<h2>Cadastrar País (Validação Customizada)</h2>
+<hr />
+
+<form method="post">
+    <div class="form-group mb-3">
+        <label asp-for="Input.CountryName" class="form-label">Nome do País:</label>
+        <input asp-for="Input.CountryName" class="form-control" placeholder="Ex: Brasil" />
+        <span asp-validation-for="Input.CountryName" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="Input.CountryCode" class="form-label">Código do País (ISO 2 letras):</label>
+        <input asp-for="Input.CountryCode" class="form-control" placeholder="Ex: BR" />
+        <span asp-validation-for="Input.CountryCode" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Cadastrar</button>
+</form>
+
+@if (Model.IsSuccess)
+{
+    <div class="alert alert-success mt-4">
+        <h4>✔️ Cadastro aprovado!</h4>
+        <p>O país <strong>@Model.Input.CountryName</strong> com o código <strong>@Model.Input.CountryCode.ToUpper()</strong> passou por todas as regras de validação.</p>
+    </div>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

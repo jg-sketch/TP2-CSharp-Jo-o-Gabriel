@@ -1,0 +1,29 @@
+﻿@page
+@model TP2_Ex3.Pages.CreateCity3Model
+@{
+	ViewData["Title"] = "Validação Server-Side";
+}
+
+<h2>Cadastrar Nova Cidade (Validação Server-Side)</h2>
+<hr />
+
+<form method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+    <div class="form-group mb-3">
+        <label asp-for="Input.CityName" class="form-label">Nome da Cidade:</label>
+        
+        <input asp-for="Input.CityName" class="form-control" placeholder="Ex: Rio" />
+        
+        <span asp-validation-for="Input.CityName" class="text-danger"></span>
+    </div>
+    
+    <button type="submit" class="btn btn-primary">Cadastrar</button>
+</form>
+
+@if (!string.IsNullOrEmpty(Model.SuccessMessage))
+{
+    <div class="alert alert-success mt-4">
+        <strong>@Model.SuccessMessage</strong>
+    </div>
+}

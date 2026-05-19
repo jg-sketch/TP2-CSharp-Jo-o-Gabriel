@@ -1,0 +1,36 @@
+﻿@page
+@model TP2_Ex10.Pages.SaveNoteModel
+@{
+    ViewData["Title"] = "Salvar Nota";
+}
+
+<h2>Escrever Arquivo</h2>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <form method="post">
+            <div class="form-group mb-3">
+                <label asp-for="Input.Content" class="form-label">Conteúdo da Nota:</label>
+                <textarea asp-for="Input.Content" class="form-control" rows="6" placeholder="Escreva o texto aqui..."></textarea>
+                <span asp-validation-for="Input.Content" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Salvar no Servidor</button>
+        </form>
+
+        @if (!string.IsNullOrEmpty(Model.SuccessMessage) && !string.IsNullOrEmpty(Model.DownloadLink))
+        {
+            <div class="alert alert-success mt-4">
+                <p><strong>@Model.SuccessMessage</strong></p>
+                <a href="@Model.DownloadLink" class="btn btn-success" download>
+                    📥 Fazer Download do Arquivo
+                </a>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

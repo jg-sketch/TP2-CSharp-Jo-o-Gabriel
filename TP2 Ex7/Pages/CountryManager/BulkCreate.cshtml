@@ -1,0 +1,55 @@
+﻿@page
+@model TP2_Ex7.Pages.CountryManager.BulkCreateModel
+@{
+    ViewData["Title"] = "Cadastro em Lote";
+}
+
+<h2>Cadastro de Múltiplos Países</h2>
+<hr />
+
+<form method="post">
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Nome do País</th>
+                <th>Código ISO</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < Model.CountriesInput.Count; i++)
+            {
+                <tr>
+                    <td>@(i + 1)</td>
+                    <td>
+                        <input asp-for="CountriesInput[i].CountryName" class="form-control" />
+                        <span asp-validation-for="CountriesInput[i].CountryName" class="text-danger"></span>
+                    </td>
+                    <td>
+                        <input asp-for="CountriesInput[i].CountryCode" class="form-control" />
+                        <span asp-validation-for="CountriesInput[i].CountryCode" class="text-danger"></span>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <button type="submit" class="btn btn-success">Salvar Todos</button>
+</form>
+
+@if (Model.SavedCountries != null && Model.SavedCountries.Count > 0)
+{
+    <div class="alert alert-success mt-4">
+        <h4>Países Submetidos:</h4>
+        <ul>
+            @foreach (var country in Model.SavedCountries)
+            {
+                <li><strong>@country.CountryName</strong> (<code>@country.CountryCode</code>)</li>
+            }
+        </ul>
+    </div>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

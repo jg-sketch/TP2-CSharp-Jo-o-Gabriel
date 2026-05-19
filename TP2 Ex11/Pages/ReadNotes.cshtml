@@ -1,0 +1,54 @@
+﻿@page
+@model TP2_Ex11.Pages.ReadNotesModel
+@{
+    ViewData["Title"] = "Leitura de Notas";
+}
+
+<h2>Visualizador de Arquivos do Servidor</h2>
+<hr />
+
+<div class="row">
+    <div class="col-md-4">
+        <h4>Arquivos (.txt)</h4>
+        @if (Model.Files.Count == 0)
+        {
+            <div class="alert alert-warning">
+                Nenhum arquivo encontrado no diretório <code>wwwroot/files</code>.
+            </div>
+        }
+        else
+        {
+            <div class="list-group">
+                @foreach (var file in Model.Files)
+                {
+                    <a asp-page="./ReadNotes" asp-route-fileName="@file"
+                           class="list-group-item list-group-item-action @(Model.SelectedFileName == file ? "active" : "")">
+                        📄 @file
+                    </a>
+                }
+            </div>
+        }
+    </div>
+
+    <div class="col-md-8">
+        <h4>Conteúdo</h4>
+        @if (!string.IsNullOrEmpty(Model.SelectedFileName))
+        {
+            <div class="card">
+                <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                    <span><strong>Arquivo Aberto:</strong> <code>@Model.SelectedFileName</code></span>
+                    <a href="/files/@Model.SelectedFileName" class="btn btn-sm btn-outline-secondary" download>Download</a>
+                </div>
+                <div class="card-body">
+                    <pre class="p-3 bg-light border rounded" style="white-space: pre-wrap; font-family: monospace;">@Model.SelectedFileContent</pre>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info">
+                Selecione um dos arquivos da lista lateral para ler o seu conteúdo na tela.
+            </div>
+        }
+    </div>
+</div>

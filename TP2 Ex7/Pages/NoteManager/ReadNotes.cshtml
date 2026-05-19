@@ -1,0 +1,33 @@
+﻿@page
+@model TP2_Ex7.Pages.NoteManager.ReadNotesModel
+@{
+    ViewData["Title"] = "Notas Salvas";
+}
+
+<h2>Arquivos no Servidor</h2>
+<hr />
+
+@if (Model.NotesList.Count == 0)
+{
+    <div class="alert alert-warning">
+        Nenhum arquivo de nota encontrado.
+    </div>
+}
+else
+{
+    <div class="row">
+        @foreach (var note in Model.NotesList)
+        {
+            <div class="col-md-6 mb-3">
+                <div class="card">
+                    <div class="card-header bg-light">
+                        <strong>Arquivo:</strong> <code>@note.FileName</code>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-text text-muted" style="white-space: pre-wrap;">@note.Content</p>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

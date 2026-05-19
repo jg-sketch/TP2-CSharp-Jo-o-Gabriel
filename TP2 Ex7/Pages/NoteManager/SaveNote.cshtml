@@ -1,0 +1,29 @@
+﻿@page
+@model TP2_Ex7.Pages.NoteManager.SaveNoteModel
+@{
+    ViewData["Title"] = "Criar Nota";
+}
+
+<h2>Escrever Arquivo</h2>
+<hr />
+
+<div class="row">
+    <div class="col-md-8">
+        <form method="post">
+            <div class="form-group mb-3">
+                <label asp-for="NoteContent" class="form-label">Conteúdo da nota:</label>
+                <textarea asp-for="NoteContent" class="form-control" rows="6"></textarea>
+                <span asp-validation-for="NoteContent" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Gravar no Servidor</button>
+        </form>
+
+        @if (!string.IsNullOrEmpty(Model.Message))
+        {
+            <div class="alert alert-success mt-4">
+                <strong>@Model.Message</strong>
+            </div>
+        }
+    </div>
+</div>

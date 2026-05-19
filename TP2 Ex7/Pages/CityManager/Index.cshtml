@@ -1,0 +1,25 @@
+﻿@page
+@model TP2_Ex7.Pages.CityManager.IndexModel
+@{
+    ViewData["Title"] = "Lista de Cidades";
+}
+
+<h2>Gerenciador de Cidades</h2>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <h4>Selecione uma cidade:</h4>
+        <ul class="list-group">
+            @foreach (var city in Model.Cities)
+            {
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    @city
+                    <a asp-page="./CityDetails" asp-route-cityName="@city" class="btn btn-sm btn-info text-white">
+                        Visualizar Detalhes
+                    </a>
+                </li>
+            }
+        </ul>
+    </div>
+</div>

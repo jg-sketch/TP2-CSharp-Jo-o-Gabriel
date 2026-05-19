@@ -1,0 +1,29 @@
+﻿@page
+@model TP2_Ex7.Pages.CityManager.CreateCityModel
+@{
+    ViewData["Title"] = "Cadastrar Cidade";
+}
+
+<h2>Cadastrar Nova Cidade</h2>
+<hr />
+
+<form method="post">
+    <div class="form-group mb-3">
+        <label asp-for="Input.CityName" class="form-label">Nome da Cidade:</label>
+        <input asp-for="Input.CityName" class="form-control" placeholder="Ex: Curitiba" />
+        <span asp-validation-for="Input.CityName" class="text-danger"></span>
+    </div>
+    
+    <button type="submit" class="btn btn-primary">Cadastrar</button>
+</form>
+
+@if (!string.IsNullOrEmpty(Model.SuccessMessage))
+{
+    <div class="alert alert-success mt-4">
+        <strong>@Model.SuccessMessage</strong>
+    </div>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

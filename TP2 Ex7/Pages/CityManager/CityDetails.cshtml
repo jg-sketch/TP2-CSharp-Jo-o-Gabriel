@@ -1,0 +1,20 @@
+﻿@page "{cityName}"
+@model TP2_Ex7.Pages.CityManager.CityDetailsModel
+@{
+    ViewData["Title"] = "Detalhes da Cidade";
+}
+
+<h2>Informações da Cidade</h2>
+<hr />
+
+<div class="card col-md-6">
+    <div class="card-header bg-primary text-white">
+        <h5>Dados Cadastrais</h5>
+    </div>
+    <div class="card-body">
+        <p class="card-text">
+            <strong>Nome da Cidade:</strong>
+            <span class="text-success font-weight-bold">@Model.CityName</span>
+        </p>
+    </div>
+</div>
