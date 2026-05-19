@@ -1,0 +1,25 @@
+﻿@page
+@model TP2_Ex2.Pages.CityManager.CreateCityModel
+@{
+    ViewData["Title"] = "Cadastrar Cidade via Parâmetro";
+}
+
+<h2>Cadastrar Nova Cidade Turística (Handler Parameter)</h2>
+
+<hr />
+
+<form method="post">
+    <div class="form-group mb-3">
+        <label for="cityName">Nome da Cidade:</label>
+        <input type="text" id="cityName" name="cityName" class="form-control" placeholder="Ex: Ouro Preto" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Cadastrar</button>
+</form>
+
+@if (!string.IsNullOrEmpty(Model.SubmittedCityName))
+{
+    <div class="alert alert-info mt-4">
+        <strong>Sucesso!</strong> O parâmetro do handler recebeu: <em>@Model.SubmittedCityName</em>.
+    </div>
+}

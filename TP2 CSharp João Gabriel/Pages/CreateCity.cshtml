@@ -1,0 +1,25 @@
+﻿@page
+@model TP2_CSharp_João_Gabrie.Pages.CityManager.CreateCityModel
+@{
+    ViewData["Title"] = "Cadastrar Cidade Turística";
+}
+
+<h2>Cadastrar Nova Cidade Turística</h2>
+
+<hr />
+
+<form method="post">
+    <div class="form-group mb-3">
+        <label asp-for="CityName">Nome da Cidade:</label>
+        <input asp-for="CityName" class="form-control" placeholder="Ex: Ouro Preto" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Cadastrar</button>
+</form>
+
+@if (!string.IsNullOrEmpty(Model.CityName))
+{
+    <div class="alert alert-success mt-4">
+        <strong>Sucesso!</strong> A cidade turística <em>@Model.CityName</em> foi recebida com sucesso.
+    </div>
+}

@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36717.8 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TP2 CSharp João Gabriel", "TP2 CSharp João Gabriel\TP2 CSharp João Gabriel.csproj", "{6C2988D8-C6FE-4B6F-8581-0BEE586771D5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TP2 Ex2", "TP2 Ex2\TP2 Ex2.csproj", "{AE9DA9EC-3C46-4AE0-B9C3-DD8B2521428A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{6C2988D8-C6FE-4B6F-8581-0BEE586771D5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6C2988D8-C6FE-4B6F-8581-0BEE586771D5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6C2988D8-C6FE-4B6F-8581-0BEE586771D5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6C2988D8-C6FE-4B6F-8581-0BEE586771D5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AE9DA9EC-3C46-4AE0-B9C3-DD8B2521428A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AE9DA9EC-3C46-4AE0-B9C3-DD8B2521428A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AE9DA9EC-3C46-4AE0-B9C3-DD8B2521428A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AE9DA9EC-3C46-4AE0-B9C3-DD8B2521428A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {FA20B40A-83EE-40E8-A117-CEDDD6135000}
+	EndGlobalSection
+EndGlobal
